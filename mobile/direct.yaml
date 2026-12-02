@@ -1,0 +1,7 @@
+payload:
+  - '+.localhost'
+  - '+.local'
+  - '+.lan'
+  - '+.home.arpa'
+  - '+.0010804.xyz'
+  - '+.010804.xyz'
