@@ -1,0 +1,10 @@
+payload:
+- PROCESS-NAME,claude
+- PROCESS-NAME,claude.exe
+- PROCESS-NAME,Claude
+- PROCESS-NAME,Claude.exe
+- PROCESS-NAME,com.anthropic.claude
+- PROCESS-NAME-WILDCARD,*claude*
+- PROCESS-NAME-WILDCARD,*Claude*
+- PROCESS-NAME-WILDCARD,*anthropic*
+- PROCESS-NAME-WILDCARD,*Anthropic*

@@ -1,0 +1,28 @@
+# 手机 Mihomo 分流
+
+`routing.yaml` 是配置片段，包含完整、有顺序的 `rules`、对应 `rule-providers`、进程查找设置和 AI DNS 策略。将这些字段合并到已有完整配置；`dns.nameserver-policy` 只追加这里的两项，其他 DNS 设置保留。这个文件不是节点订阅，不能作为完整配置单独导入。
+
+需要已有策略组 `PROXY`、`AI`、`Claude`、`Telegram`、`Apple`、`Spotify`、`巴哈姆特`，以及原有 `ZeroTier` 出站。完整私密配置另行提供，不包含在这个目录。
+
+## 顺序与匹配
+
+1. Claude 进程的 UDP 拒绝规则，以及 Claude、AI、巴哈姆特、Telegram 的进程规则。
+2. Claude 域名的 UDP 拒绝规则，以及 Claude、AI 域名规则。
+3. ZeroTier、局域网、专用应用、个人分流规则和国内直连规则。
+4. 其他连接交给 `PROXY`。
+
+进程先匹配精确名称，再匹配 `PROCESS-NAME-WILDCARD,*关键词*`。Mihomo 没有 `PROCESS-NAME-KEYWORD`；这里不用 `PROCESS-NAME-REGEX`，对常见大小写分别列出规则。域名使用 `DOMAIN-KEYWORD` 和必要的 `DOMAIN-SUFFIX`。进程匹配需要客户端提供进程名或 Android 包名；无法识别时继续用域名分流。进程规则优先意味着已命中的 AI 进程不会再按 Claude 域名改分组。没有做性能基准，不承诺通配匹配一定快于正则。
+
+`ai-process.yaml`、`claude-process.yaml`、`ai-domains.yaml`、`claude-domains.yaml` 另提供 `behavior: classical` 的可复用 payload。完整顺序以 `routing.yaml` 为准，尤其不要遗漏 Claude UDP 规则。
+
+## 完整配置的组约定
+
+- PROXY 默认 `wallesspku`，另可选 `vps`、`vpsh3`、`walesspku2`。
+- AI 默认 `vps`。
+- Claude 每项均为“所选前置 → 固定家宽 SOCKS5 落地”。家宽连接通过节点的 `dialer-proxy` 指定前置，不提供绕过家宽的选项。链路仅启用 TCP，匹配 Claude 的 UDP 被拒绝。
+- VPS / VPS H3 保留原 CF IP 节点；H3 组额外提供明确标注的 TCP/TLS 直连备用。
+- Telegram、Apple、Spotify、巴哈姆特均可选择这四种入口；Spotify 默认直连。
+
+原有 `direct.yaml`、`proxy.yaml`、`spotify.yaml`、`bahamut.yaml` 继续通过 HTTP rule-provider 更新。`routing.yaml` 是配置片段，不是 HTTP rule-provider 的 payload；修改其规则顺序后，需要重新合并完整配置并在手机更新配置。
+
+文档：[Mihomo 路由规则](https://wiki.metacubex.one/config/rules/)。

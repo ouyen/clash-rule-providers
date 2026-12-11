@@ -1,0 +1,19 @@
+payload:
+- PROCESS-NAME,codex
+- PROCESS-NAME,codex.exe
+- PROCESS-NAME,Codex
+- PROCESS-NAME,Codex.exe
+- PROCESS-NAME,ChatGPT
+- PROCESS-NAME,ChatGPT.exe
+- PROCESS-NAME,gemini
+- PROCESS-NAME,gemini.exe
+- PROCESS-NAME,com.openai.chatgpt
+- PROCESS-NAME,com.google.android.apps.bard
+- PROCESS-NAME-WILDCARD,*openai*
+- PROCESS-NAME-WILDCARD,*OpenAI*
+- PROCESS-NAME-WILDCARD,*chatgpt*
+- PROCESS-NAME-WILDCARD,*ChatGPT*
+- PROCESS-NAME-WILDCARD,*codex*
+- PROCESS-NAME-WILDCARD,*Codex*
+- PROCESS-NAME-WILDCARD,*gemini*
+- PROCESS-NAME-WILDCARD,*Gemini*

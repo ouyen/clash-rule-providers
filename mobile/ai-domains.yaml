@@ -1,0 +1,19 @@
+payload:
+- DOMAIN-KEYWORD,openai
+- DOMAIN-KEYWORD,chatgpt
+- DOMAIN-KEYWORD,codex
+- DOMAIN-KEYWORD,oaistatic
+- DOMAIN-KEYWORD,oaiusercontent
+- DOMAIN-KEYWORD,gemini
+- DOMAIN-KEYWORD,generativelanguage
+- DOMAIN-KEYWORD,aistudio
+- DOMAIN-KEYWORD,perplexity
+- DOMAIN-KEYWORD,grok
+- DOMAIN-KEYWORD,copilot
+- DOMAIN-KEYWORD,openrouter
+- DOMAIN-SUFFIX,ai.google.dev
+- DOMAIN-SUFFIX,makersuite.google.com
+- DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com
+- DOMAIN-SUFFIX,aida.googleapis.com
+- DOMAIN-SUFFIX,cloudaicompanion.googleapis.com
+- DOMAIN-SUFFIX,cloudcode-pa.googleapis.com
