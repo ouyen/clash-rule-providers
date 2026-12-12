@@ -1,0 +1,8 @@
+# 将此组按名称合并到完整配置的 proxy-groups；不要替换其他组。
+proxy-groups:
+- name: 巴哈姆特
+  type: select
+  use:
+  - walesspku2
+  filter: (?i)香港|台湾|台灣|臺灣|hong[ -]?kong|taiwan|(?:^|[^a-z])(?:hk|tw)(?:[^a-z]|$)
+  empty-fallback: REJECT

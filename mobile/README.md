@@ -23,7 +23,9 @@
 - VPS / VPS H3 保留原 CF IP 节点；H3 组额外提供明确标注的 TCP/TLS 直连备用。
 - 独立 `WARP` 组复用归档的 8 个 MASQUE 入口：日本入口及备用、Zero Trust 官方入口、新加坡入口、个人 WARP 官方 IPv4/IPv6 入口；默认 `JP-A-QUIC`。名称中的地区代表历史测试结果，不保证当前落点。设备私钥和完整节点配置仅保存在私密配置中。
 - Claude 新增 `家宽 via WARP`：WARP 仅作前置，最终出口仍为固定家宽。
-- Telegram、Apple、Spotify、巴哈姆特均可选择这五种入口；Spotify 默认直连。
+- Telegram、Apple、Spotify 均可选择这五种入口；Spotify 默认直连。
+- 巴哈姆特仅使用第二份订阅 `walesspku2` 的香港、台湾节点，通过节点名称筛选，不包含 PROXY、VPS、WARP 或 DIRECT。两份订阅属于同一机场，第一份继续供 PROXY 日常选择；巴哈姆特不重复展示第一份订阅节点。无匹配节点时拒绝连接。
+- `bahamut-group.yaml` 提供这个组的配置片段，按名称合并到 `proxy-groups`，不要替换其他组。筛选仅依据节点标注，不保证实际地区或解锁能力。
 
 原有 `direct.yaml`、`proxy.yaml`、`spotify.yaml`、`bahamut.yaml` 继续通过 HTTP rule-provider 更新。`routing.yaml` 是配置片段，不是 HTTP rule-provider 的 payload；修改其规则顺序后，需要重新合并完整配置并在手机更新配置。
 
