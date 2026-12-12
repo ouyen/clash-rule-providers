@@ -95,95 +95,47 @@ rule-providers:
     interval: 604800
     proxy: PROXY
   ai-domains:
-    type: inline
+    type: http
     behavior: classical
-    payload:
-    - DOMAIN-KEYWORD,openai
-    - DOMAIN-KEYWORD,chatgpt
-    - DOMAIN-KEYWORD,codex
-    - DOMAIN-KEYWORD,oaistatic
-    - DOMAIN-KEYWORD,oaiusercontent
-    - DOMAIN-KEYWORD,gemini
-    - DOMAIN-KEYWORD,generativelanguage
-    - DOMAIN-KEYWORD,aistudio
-    - DOMAIN-KEYWORD,perplexity
-    - DOMAIN-KEYWORD,grok
-    - DOMAIN-KEYWORD,copilot
-    - DOMAIN-KEYWORD,openrouter
-    - DOMAIN-SUFFIX,ai.google.dev
-    - DOMAIN-SUFFIX,makersuite.google.com
-    - DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com
-    - DOMAIN-SUFFIX,aida.googleapis.com
-    - DOMAIN-SUFFIX,cloudaicompanion.googleapis.com
-    - DOMAIN-SUFFIX,cloudcode-pa.googleapis.com
+    format: yaml
+    url: https://raw.githubusercontent.com/ouyen/clash-rule-providers/main/mobile/ai-domains.yaml
+    path: ./mobile-rules/ai-domains.yaml
+    proxy: PROXY
+    interval: 3600
   claude-domains:
-    type: inline
+    type: http
     behavior: classical
-    payload:
-    - DOMAIN-KEYWORD,anthropic
-    - DOMAIN-KEYWORD,claude
+    format: yaml
+    url: https://raw.githubusercontent.com/ouyen/clash-rule-providers/main/mobile/claude-domains.yaml
+    path: ./mobile-rules/claude-domains.yaml
+    proxy: PROXY
+    interval: 3600
+  ai-process:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/ouyen/clash-rule-providers/main/mobile/ai-process.yaml
+    path: ./mobile-rules/ai-process.yaml
+    proxy: PROXY
+    interval: 3600
+  claude-process:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/ouyen/clash-rule-providers/main/mobile/claude-process.yaml
+    path: ./mobile-rules/claude-process.yaml
+    proxy: PROXY
+    interval: 3600
 rules:
-- AND,((NETWORK,udp),(PROCESS-NAME,claude)),REJECT
-- AND,((NETWORK,udp),(PROCESS-NAME,claude.exe)),REJECT
-- AND,((NETWORK,udp),(PROCESS-NAME,Claude)),REJECT
-- AND,((NETWORK,udp),(PROCESS-NAME,Claude.exe)),REJECT
-- AND,((NETWORK,udp),(PROCESS-NAME,com.anthropic.claude)),REJECT
-- AND,((NETWORK,udp),(PROCESS-NAME-WILDCARD,*claude*)),REJECT
-- AND,((NETWORK,udp),(PROCESS-NAME-WILDCARD,*Claude*)),REJECT
-- AND,((NETWORK,udp),(PROCESS-NAME-WILDCARD,*anthropic*)),REJECT
-- AND,((NETWORK,udp),(PROCESS-NAME-WILDCARD,*Anthropic*)),REJECT
-- PROCESS-NAME,claude,Claude
-- PROCESS-NAME,claude.exe,Claude
-- PROCESS-NAME,Claude,Claude
-- PROCESS-NAME,Claude.exe,Claude
-- PROCESS-NAME,com.anthropic.claude,Claude
-- PROCESS-NAME-WILDCARD,*claude*,Claude
-- PROCESS-NAME-WILDCARD,*Claude*,Claude
-- PROCESS-NAME-WILDCARD,*anthropic*,Claude
-- PROCESS-NAME-WILDCARD,*Anthropic*,Claude
-- PROCESS-NAME,codex,AI
-- PROCESS-NAME,codex.exe,AI
-- PROCESS-NAME,Codex,AI
-- PROCESS-NAME,Codex.exe,AI
-- PROCESS-NAME,ChatGPT,AI
-- PROCESS-NAME,ChatGPT.exe,AI
-- PROCESS-NAME,gemini,AI
-- PROCESS-NAME,gemini.exe,AI
-- PROCESS-NAME,com.openai.chatgpt,AI
-- PROCESS-NAME,com.google.android.apps.bard,AI
-- PROCESS-NAME-WILDCARD,*openai*,AI
-- PROCESS-NAME-WILDCARD,*OpenAI*,AI
-- PROCESS-NAME-WILDCARD,*chatgpt*,AI
-- PROCESS-NAME-WILDCARD,*ChatGPT*,AI
-- PROCESS-NAME-WILDCARD,*codex*,AI
-- PROCESS-NAME-WILDCARD,*Codex*,AI
-- PROCESS-NAME-WILDCARD,*gemini*,AI
-- PROCESS-NAME-WILDCARD,*Gemini*,AI
+- AND,((NETWORK,udp),(RULE-SET,claude-process)),REJECT
+- RULE-SET,claude-process,Claude
+- RULE-SET,ai-process,AI
 - PROCESS-NAME,tw.com.gamer.android.animad,巴哈姆特
 - PROCESS-NAME-WILDCARD,*telegram*,Telegram
 - PROCESS-NAME-WILDCARD,*Telegram*,Telegram
-- AND,((NETWORK,udp),(DOMAIN-KEYWORD,anthropic)),REJECT
-- AND,((NETWORK,udp),(DOMAIN-KEYWORD,claude)),REJECT
-- DOMAIN-KEYWORD,anthropic,Claude
-- DOMAIN-KEYWORD,claude,Claude
-- DOMAIN-KEYWORD,openai,AI
-- DOMAIN-KEYWORD,chatgpt,AI
-- DOMAIN-KEYWORD,codex,AI
-- DOMAIN-KEYWORD,oaistatic,AI
-- DOMAIN-KEYWORD,oaiusercontent,AI
-- DOMAIN-KEYWORD,gemini,AI
-- DOMAIN-KEYWORD,generativelanguage,AI
-- DOMAIN-KEYWORD,aistudio,AI
-- DOMAIN-KEYWORD,perplexity,AI
-- DOMAIN-KEYWORD,grok,AI
-- DOMAIN-KEYWORD,copilot,AI
-- DOMAIN-KEYWORD,openrouter,AI
-- DOMAIN-SUFFIX,ai.google.dev,AI
-- DOMAIN-SUFFIX,makersuite.google.com,AI
-- DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com,AI
-- DOMAIN-SUFFIX,aida.googleapis.com,AI
-- DOMAIN-SUFFIX,cloudaicompanion.googleapis.com,AI
-- DOMAIN-SUFFIX,cloudcode-pa.googleapis.com,AI
+- AND,((NETWORK,udp),(RULE-SET,claude-domains)),REJECT
+- RULE-SET,claude-domains,Claude
+- RULE-SET,ai-domains,AI
 - IP-CIDR,192.168.192.0/24,ZeroTier,no-resolve
 - DOMAIN-SUFFIX,localhost,DIRECT
 - DOMAIN-SUFFIX,local,DIRECT
