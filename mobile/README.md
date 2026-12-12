@@ -17,11 +17,13 @@
 
 ## 完整配置的组约定
 
-- PROXY 默认 `wallesspku`，另可选 `vps`、`vpsh3`、`walesspku2`。
-- AI 默认 `vps`。
+- PROXY 默认 `wallesspku`，另可选 `vps`、`vpsh3`、`walesspku2`、`WARP`。
+- AI 默认 `vps`，也可手动选择 `WARP`。
 - Claude 每项均为“所选前置 → 固定家宽 SOCKS5 落地”。家宽连接通过节点的 `dialer-proxy` 指定前置，不提供绕过家宽的选项。链路仅启用 TCP，匹配 Claude 的 UDP 被拒绝。
 - VPS / VPS H3 保留原 CF IP 节点；H3 组额外提供明确标注的 TCP/TLS 直连备用。
-- Telegram、Apple、Spotify、巴哈姆特均可选择这四种入口；Spotify 默认直连。
+- 独立 `WARP` 组复用归档的 8 个 MASQUE 入口：日本入口及备用、Zero Trust 官方入口、新加坡入口、个人 WARP 官方 IPv4/IPv6 入口；默认 `JP-A-QUIC`。名称中的地区代表历史测试结果，不保证当前落点。设备私钥和完整节点配置仅保存在私密配置中。
+- Claude 新增 `家宽 via WARP`：WARP 仅作前置，最终出口仍为固定家宽。
+- Telegram、Apple、Spotify、巴哈姆特均可选择这五种入口；Spotify 默认直连。
 
 原有 `direct.yaml`、`proxy.yaml`、`spotify.yaml`、`bahamut.yaml` 继续通过 HTTP rule-provider 更新。`routing.yaml` 是配置片段，不是 HTTP rule-provider 的 payload；修改其规则顺序后，需要重新合并完整配置并在手机更新配置。
 
