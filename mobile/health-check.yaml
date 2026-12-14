@@ -1,0 +1,50 @@
+# 按 provider 名合并 health-check；不要覆盖原 URL/path/proxy 等字段。
+proxy-providers:
+  wallesspku:
+    health-check:
+      enable: true
+      url: https://cp.cloudflare.com/
+      interval: 1800
+      timeout: 10000
+      lazy: true
+      expected-status: 204
+  walesspku2:
+    health-check:
+      enable: true
+      url: https://cp.cloudflare.com/
+      interval: 1800
+      timeout: 10000
+      lazy: true
+      expected-status: 204
+  vps-nodes:
+    health-check:
+      enable: true
+      url: https://cp.cloudflare.com/
+      interval: 1800
+      timeout: 10000
+      lazy: false
+      expected-status: 204
+  vpsh3-nodes:
+    health-check:
+      enable: true
+      url: https://cp.cloudflare.com/
+      interval: 1800
+      timeout: 10000
+      lazy: false
+      expected-status: 204
+  warp-nodes:
+    health-check:
+      enable: true
+      url: https://cp.cloudflare.com/
+      interval: 1800
+      timeout: 10000
+      lazy: false
+      expected-status: 204
+  residential-nodes:
+    health-check:
+      enable: true
+      url: https://cp.cloudflare.com/
+      interval: 1800
+      timeout: 10000
+      lazy: true
+      expected-status: 204

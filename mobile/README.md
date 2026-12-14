@@ -38,3 +38,27 @@
 私有 provider 使用 `proxy: ZeroTier` 拉取；主配置内仅保留原 ZeroTier 出站，用于首次引导，避免循环依赖。手机需要能通过该 ZeroTier 身份访问分享主机。没有本地缓存且分享主机不可达时，这些组不会提供可用节点；更新节点列表无需再修改主配置。私有节点文件和 ZeroTier 身份不上传 GitHub。
 
 AI 的四份规则 payload 每小时自动更新；如果修改主配置的规则顺序或组结构，仍需在手机更新主配置。
+
+## 延迟测试
+
+节点列表改用 `use` 引入后，必须在各个 `proxy-providers` 下配置 `health-check`；只设置策略组 `url` 不会自动检查 provider 内的节点。完整私密配置已启用 provider 健康检查：
+
+```yaml
+health-check:
+  enable: true
+  url: https://cp.cloudflare.com/
+  interval: 1800
+  timeout: 10000
+  lazy: false
+  expected-status: 204
+```
+
+VPS、VPS H3、WARP 使用 `lazy: false`，未选中时也会定期更新延迟；两份机场订阅和家宽链路使用 `lazy: true`，减少闲置时的探测。每 30 分钟检测一次，超时 10 秒，要求返回 204；策略组也设置相同的测试地址与超时，但保留手动选择，不按测速结果自动切节点。启动或刷新 provider 时可能触发一轮检测。
+
+`health-check.yaml` 是仅包含测速字段的合并片段。将同名 provider 的 `health-check` 合并到完整配置，必须保留原来的 URL、path、proxy 等字段，不能整体替换 provider 定义。
+
+Clash Meta 安卓客户端自己的手动测速设置可能覆盖测试地址或超时；若有这些设置，应选用同一个 URL 和 10000ms。更新主配置并重载后，需要等待首轮测试；真实超时的节点仍可能显示失败或没有有效延迟，不能保证所有历史 CF IP 都在线。
+
+HTTPS 延迟用于验证“客户端 → 代理隧道 → 出口 → 测试网站”的请求链路，不是下载带宽。入口 ICMP ping 仅用于辅助检查网络延迟和丢包，无法验证代理认证、QUIC 隧道或出口访问。H3/MASQUE 即使测试的是 HTTPS 小请求，连接代理入口时仍使用节点配置的 QUIC 传输。Cloudflare 测试反映到 Cloudflare 的路径，Google 测试反映到 Google 的路径；需要判断 AI 使用体验时，应另测实际服务，不能把某个测试站的延迟当成所有网站的延迟。
+
+参考：[provider 健康检查](https://wiki.metacubex.one/config/proxy-providers/)、[策略组 url 的作用范围](https://wiki.metacubex.one/config/proxy-groups/)。

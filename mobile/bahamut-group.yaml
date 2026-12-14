@@ -6,3 +6,6 @@ proxy-groups:
   - walesspku2
   filter: (?i)香港|台湾|台灣|臺灣|hong[ -]?kong|taiwan|(?:^|[^a-z])(?:hk|tw)(?:[^a-z]|$)
   empty-fallback: REJECT
+  url: https://cp.cloudflare.com/
+  timeout: 10000
+  expected-status: 204
